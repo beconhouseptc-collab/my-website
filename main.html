@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Welcome Friends</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-image: url("background.jpg");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            height: 100vh;
+            font-family: Arial, sans-serif;
+            color: white;
+        }
+
+        .screen {
+            display: none;
+            height: 100vh;
+            background-color: rgba(0, 0, 0, 0.6);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        input, select, button {
+            padding: 10px;
+            margin: 10px;
+            font-size: 16px;
+        }
+
+        button {
+            cursor: pointer;
+        }
+    </style>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- LOADING SCREEN -->
+<div class="screen" id="loadingScreen">
+    <h1>Welcome Friends</h1>
+    <p>Loading...</p>
+</div>
+
+<!-- START SCREEN -->
+<div class="screen" id="startScreen">
+    <button onclick="showName()">START</button>
+</div>
+
+<!-- NAME SCREEN -->
+<div class="screen" id="nameScreen">
+    <h2>Enter Your Name</h2>
+    <input type="text" id="name">
+    <button onclick="showAge()">Next</button>
+</div>
+
+<!-- AGE SCREEN -->
+<div class="screen" id="ageScreen">
+    <h2>Enter Your Age</h2>
+    <input type="number" id="age">
+    <button onclick="showGender()">Next</button>
+</div>
+
+<!-- GENDER SCREEN -->
+<div class="screen" id="genderScreen">
+    <h2>Select Gender</h2>
+    <button onclick="maleFlow()">Male</button>
+    <button onclick="end()">Female</button>
+    <button onclick="end()">Custom</button>
+</div>
+
+<!-- RATING SCREEN -->
+<div class="screen" id="ratingScreen">
+    <h2>How much do you rate my website? (1–5)</h2>
+    <input type="number" id="rating">
+    <button onclick="checkRating()">Submit</button>
+    <p id="ratingMsg"></p>
+</div>
+
+<!-- END SCREEN -->
+<div class="screen" id="endScreen">
+    <h1>END</h1>
+</div>
+
+<script>
+    let attempts = 0;
+
+    function showScreen(id) {
+        let screens = document.getElementsByClassName("screen");
+        for (let i = 0; i < screens.length; i++) {
+            screens[i].style.display = "none";
+        }
+        document.getElementById(id).style.display = "flex";
+    }
+
+    // Start loading
+    showScreen("loadingScreen");
+
+    setTimeout(() => {
+        showScreen("startScreen");
+    }, 5000);
+
+    function showName() {
+        showScreen("nameScreen");
+    }
+
+    function showAge() {
+        showScreen("ageScreen");
+    }
+
+    function showGender() {
+        showScreen("genderScreen");
+    }
+
+    function maleFlow() {
+        attempts = 0;
+        document.getElementById("ratingMsg").innerText = "";
+        showScreen("ratingScreen");
+    }
+
+    function checkRating() {
+        let rating = document.getElementById("rating").value;
+
+        if (rating == 5) {
+            alert("Accepted");
+            showScreen("endScreen");
+        } else {
+            attempts++;
+            if (attempts < 2) {
+                document.getElementById("ratingMsg").innerText =
+                    "Enter valid rate";
+            } else {
+                alert("kutte kamene");
+                showScreen("endScreen");
+            }
+        }
+    }
+
+    function end() {
+        showScreen("endScreen");
+    }
+</script>
+
+</body>
+</html>
